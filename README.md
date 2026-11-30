@@ -185,7 +185,7 @@ Pulso Abierto se encuentra publicado mediante Vercel, utilizando el repositorio 
 
 **Repositorio de GitHub:**
 
-[URL_DEL_REPOSITORIO_GITHUB]
+[https://github.com/uNKnownSTR/pulso-abierto]
 
 **Aplicación publicada:**
 
