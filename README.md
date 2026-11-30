@@ -142,7 +142,7 @@ Esto permite conservar las criptomonedas seleccionadas después de recargar la a
 
 Los estados temporales de consulta, carga y error no forman parte de los favoritos persistidos.
 
-## 12. Refactorización y mantenibilidad — Módulo 4
+## 12. Refactorización y mantenibilidad
 
 ### Problema identificado
 
