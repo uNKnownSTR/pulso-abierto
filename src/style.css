@@ -1,0 +1,623 @@
+/* Variables y configuración general */
+
+:root {
+  font-family: 'Arial', Helvetica, sans-serif;
+  color: #f1f5f9;
+  background-color: #0c1423;
+
+  --color-fondo: #0c1423;
+  --color-panel: #17263a;
+  --color-borde: #30455b;
+  --color-texto: #f1f5f9;
+  --color-secundario: #b1c1d0;
+  --color-acento: #4dd7bf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* Evitar desbordamientos de contenido */
+
+main,
+section,
+div,
+p {
+  min-width: 0;
+}
+
+p,
+a,
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}
+
+/* Encabezado */
+
+header {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--color-acento);
+}
+
+header p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--color-secundario);
+}
+
+/* Contenido principal */
+
+main {
+  width: min(100%, 1100px);
+  margin: 2rem auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Secciones */
+
+main > section {
+  padding: 1.5rem;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+section p {
+  color: var(--color-secundario);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+form p {
+  margin: 0;
+}
+
+/* Botones accesibles */
+
+button {
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+
+  border: 2px solid transparent;
+  border-radius: 8px;
+
+  background-color: var(--color-acento);
+  color: #092b2c;
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: #80f0dc;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Foco visible al navegar con teclado */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffdf80;
+  outline-offset: 4px;
+}
+
+/* Estado de la consulta */
+
+#estado-consulta {
+  margin: 0;
+  padding: 1rem;
+  border-left: 4px solid #6ee7d2;
+  background-color: #20334a;
+  border-radius: 6px;
+  color: var(--color-texto);
+}
+
+/* Estados de la interfaz */
+
+#estado-consulta[data-estado='inicial'] {
+  border-left-color: #93a9c1;
+}
+
+#estado-consulta[data-estado='carga'] {
+  border-left-color: #ffdf80;
+}
+
+#estado-consulta[data-estado='resultado'] {
+  border-left-color: #6ee7d2;
+}
+
+#estado-consulta[data-estado='vacio'] {
+  border-left-color: #b9b6ff;
+}
+
+#estado-consulta[data-estado='error'] {
+  border-left-color: #ff9696;
+  background-color: #3b2633;
+}
+
+/* Botón para recuperar una consulta fallida */
+
+#btn-reintentar {
+  margin-top: 1rem;
+  background-color: #ffdf80;
+  color: #29200b;
+}
+
+#btn-reintentar:hover:not(:disabled) {
+  background-color: #ffebb0;
+}
+
+/* Respetar el atributo hidden */
+
+#btn-reintentar[hidden] {
+  display: none;
+}
+
+/* Resultados con CSS Grid */
+
+#lista-resultados {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+#lista-resultados > * {
+  min-width: 0;
+}
+
+/* Estilos preparados para tarjetas generadas con TypeScript */
+
+.tarjeta-cripto {
+  padding: 1.25rem;
+  background-color: #20334a;
+  border: 1px solid #40566e;
+  border-radius: 10px;
+}
+
+.tarjeta-cripto h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.tarjeta-cripto p {
+  margin: 0.25rem 0;
+}
+
+.tarjeta-cripto .precio {
+  color: #6ee7d2;
+  font-size: 1.5rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Pie de página */
+
+footer {
+  padding: 1.5rem;
+  text-align: center;
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-secundario);
+}
+
+footer a {
+  color: #80f0dc;
+  text-underline-offset: 3px;
+}
+
+footer a:hover {
+  color: #ffffff;
+}
+
+/* Diseño para pantallas grandes */
+
+@media (min-width: 768px) {
+  header {
+    padding: 3rem 2rem;
+  }
+
+  main {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  main > section {
+    padding: 2rem;
+  }
+
+  form {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #lista-resultados {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Ajustes para pantallas pequeñas */
+
+@media (max-width: 480px) {
+  header {
+    padding: 1.5rem 1rem;
+  }
+
+  main {
+    width: calc(100% - 1.5rem);
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  main > section {
+    padding: 1rem;
+  }
+
+  form {
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* Preferencia por movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+
+/* Formulario de consulta */
+#form-consulta {
+  flex-wrap: wrap;
+}
+
+/* Campo de búsqueda */
+.campo-busqueda {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.campo-busqueda label {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.campo-busqueda input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem;
+
+  background-color: #0c1423;
+  color: #f1f5f9;
+
+  border: 1px solid #40566e;
+  border-radius: 8px;
+
+  font: inherit;
+}
+
+.campo-busqueda input::placeholder {
+  color: #b1c1d0;
+}
+
+.campo-busqueda input:focus-visible {
+  outline: 3px solid #ffdf80;
+  outline-offset: 3px;
+}
+
+/* Cantidad de resultados */
+#resumen-resultados {
+  margin-bottom: 1rem;
+  color: #b1c1d0;
+}
+
+/* Tarjetas */
+.tarjeta-cripto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Botón de marcado */
+.tarjeta-cripto .btn-marcar {
+  width: 100%;
+  margin-top: auto;
+  min-height: 44px;
+
+  background-color: #30455b;
+  color: #f1f5f9;
+
+  border: 1px solid #58728d;
+  border-radius: 8px;
+
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tarjeta-cripto .btn-marcar:hover {
+  background-color: #40566e;
+}
+
+/* Criptomoneda marcada */
+.tarjeta-cripto[data-marcada='true'] {
+  border-color: #6ee7d2;
+}
+
+.tarjeta-cripto .btn-marcar[aria-pressed='true'] {
+  background-color: #244d49;
+  border-color: #6ee7d2;
+  color: #b5ffed;
+}
+
+/* Foco accesible */
+.tarjeta-cripto .btn-marcar:focus-visible {
+  outline: 3px solid #ffdf80;
+  outline-offset: 3px;
+}
+
+/* Adaptación de búsqueda para escritorio */
+@media (min-width: 768px) {
+  #form-consulta #descripcion-consulta {
+    flex: 1 0 100%;
+  }
+
+  .campo-busqueda {
+    width: auto;
+    flex: 1 1 18rem;
+  }
+
+  #btn-consultar {
+    align-self: flex-end;
+  }
+}
+
+/* Selector controlado */
+
+.campo-seleccion {
+  display: grid;
+  gap: 0.5rem;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.campo-seleccion label {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.campo-seleccion select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem;
+
+  background-color: #0c1423;
+  color: #f1f5f9;
+
+  border: 1px solid #40566e;
+  border-radius: 8px;
+
+  font: inherit;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+/* Foco visible */
+.campo-seleccion select:focus-visible {
+  outline: 3px solid #ffdf80;
+  outline-offset: 3px;
+}
+
+/* Distribución del selector en escritorio */
+@media (min-width: 768px) {
+  .campo-seleccion {
+    width: auto;
+    flex: 1 1 12rem;
+  }
+}
+
+/* Validación con Zod */
+
+/* Textos de ayuda */
+.ayuda-campo {
+  margin: 0;
+  color: #b1c1d0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Mensajes de error */
+.error-campo {
+  margin: 0;
+  color: #ffb3b3;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Controles que contienen valores inválidos */
+.campo-busqueda input[aria-invalid='true'],
+.campo-seleccion select[aria-invalid='true'] {
+  border: 2px solid #ff9696;
+}
+
+/* Conservar un foco visible */
+.campo-busqueda input:focus-visible,
+.campo-seleccion select:focus-visible {
+  outline: 3px solid #ffdf80;
+  outline-offset: 3px;
+}
+
+/* Navegación con React Router */
+
+/* Navegación principal */
+.navegacion-principal {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.navegacion-principal a,
+.enlace-detalle,
+.pagina-detalle a,
+.pagina-no-encontrada a {
+  color: #6ee7d2;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Enlace de detalle */
+.enlace-detalle {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+
+/* Foco visible en los enlaces */
+.navegacion-principal a:focus-visible,
+.enlace-detalle:focus-visible,
+.pagina-detalle a:focus-visible,
+.pagina-no-encontrada a:focus-visible {
+  outline: 3px solid #ffdf80;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Página de detalle */
+.pagina-detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pagina-detalle > .tarjeta-cripto {
+  width: 100%;
+  max-width: 500px;
+}
+
+.pagina-detalle code {
+  overflow-wrap: anywhere;
+}
+
+/* Botón de reintento del detalle */
+.btn-reintentar-detalle {
+  margin-top: 1rem;
+}
+
+/* Página no encontrada */
+.pagina-no-encontrada {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Adaptación móvil */
+@media (max-width: 480px) {
+  .pagina-detalle,
+  .pagina-no-encontrada {
+    width: 100%;
+  }
+
+  .pagina-detalle > .tarjeta-cripto {
+    max-width: 100%;
+  }
+}
+
+
+/* Contador global de favoritos */
+
+.contador-favoritos {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
+  padding: 0.6rem 1rem;
+
+  background-color: #20334a;
+  color: #f1f5f9;
+
+  border: 1px solid #40566e;
+  border-radius: 8px;
+
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Resaltar visualmente las criptomonedas favoritas */
+.tarjeta-cripto[data-marcada='true'] {
+  border-color: #6ee7d2;
+}
+
+/* Estado activo del botón */
+.tarjeta-cripto .btn-marcar[aria-pressed='true'] {
+  background-color: #244d49;
+  border-color: #6ee7d2;
+  color: #b5ffed;
+}
+
+/* Mantener el foco visible */
+.tarjeta-cripto .btn-marcar:focus-visible {
+  outline: 3px solid #ffdf80;
+  outline-offset: 3px;
+}
+
